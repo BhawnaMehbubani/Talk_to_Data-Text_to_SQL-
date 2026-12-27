@@ -1,0 +1,6 @@
+# Dated list-price snapshot, not live billing.
+# Azure Databricks DBU rates, converted at an assumed $0.07 per DBU.
+as_of: "2026-12-26"
+models:   # USD per 1,000,000 tokens
+  databricks-gpt-oss-20b:  {input: 0.07, cached: 0.07, output: 0.30}
+  databricks-gpt-oss-120b: {input: 0.15, cached: 0.15, output: 0.60}

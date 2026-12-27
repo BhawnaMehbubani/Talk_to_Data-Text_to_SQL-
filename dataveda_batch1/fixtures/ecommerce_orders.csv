@@ -1,0 +1,203 @@
+order_id,category,region,revenue,order_date
+O00001,Games,Latin America,498.35,2025-10-09
+O00002,Games,north america,354.4,2025-05-19
+O00003,Games,North Amercia,122.96,2025-04-09
+O00004,Games,North America,,2025-12-20
+O00005,Books,Europe,116.03,not-a-date
+O00006,Games,Asia Pacific,490.45,2099-01-01
+O00007,Games,Europe,186.83,2025-06-04
+O00008,Books,Europe,144.41,2025-01-28
+O00009,Home,Asia Pacific,351.73,2025-03-06
+O00010,Home,Latin America,60.27,2025-01-07
+O00011,Home,Asia Pacific,99999.0,2025-08-14
+O00012,Games,Europe,483.09,2025-05-10
+O00013,Games,North America,412.84,2025-07-25
+O00014,Games,North America,292.74,2025-12-18
+O00015,Books,Europe,83.11,2025-10-16
+O00016,Games,North America,497.02,2025-03-02
+O00017,Home,Latin America,307.1,2025-11-13
+O00018,Books,Latin America,230.75,2025-08-15
+O00019,Games,Latin America,159.64,2025-11-14
+O00020,Books,North America,474.32,2025-04-17
+O00021,Home,Europe,139.68,2025-02-11
+O00022,Books,Europe,95.17,2025-02-08
+O00023,Books,North America,210.17,2025-12-19
+O00024,Home,Latin America,152.72,2025-04-29
+O00025,Games,Asia Pacific,354.46,2025-08-21
+O00026,Books,Europe,462.72,2025-11-17
+O00027,Home,Europe,218.32,2025-10-06
+O00028,Books,Europe,455.12,2025-03-14
+O00029,Books,North America,91.3,2025-06-07
+O00030,Home,Asia Pacific,225.19,2025-08-28
+O00031,Home,Asia Pacific,352.87,2025-05-20
+O00032,Home,Latin America,224.5,2025-11-03
+O00033,Books,Latin America,369.92,2025-11-06
+O00034,Games,North America,54.75,2025-12-12
+O00035,Home,North America,499.79,2025-12-11
+O00036,Games,North America,383.92,2025-03-31
+O00037,Games,Latin America,458.88,2025-04-03
+O00038,Home,Latin America,321.04,2025-09-09
+O00039,Books,Latin America,180.5,2025-06-20
+O00040,Games,North America,430.29,2025-06-18
+O00041,Games,Latin America,151.23,2025-07-25
+O00042,Home,North America,232.86,2025-06-11
+O00043,Games,Asia Pacific,66.8,2025-07-26
+O00044,Home,North America,332.25,2025-10-05
+O00045,Games,Latin America,36.56,2025-09-23
+O00046,Games,Latin America,316.45,2025-01-27
+O00047,Books,Asia Pacific,279.12,2025-05-28
+O00048,Games,Latin America,69.5,2025-11-19
+O00049,Home,Europe,357.79,2025-06-09
+O00050,Home,North America,280.6,2025-02-17
+O00051,Books,North America,236.11,2025-03-02
+O00052,Home,Europe,254.2,2025-05-30
+O00053,Home,Asia Pacific,213.59,2025-09-05
+O00054,Games,Europe,233.83,2025-03-16
+O00055,Games,Europe,461.72,2025-09-18
+O00056,Home,Europe,433.37,2025-05-22
+O00057,Games,Asia Pacific,467.78,2025-09-17
+O00058,Games,North America,148.59,2025-06-02
+O00059,Home,Latin America,433.98,2025-08-17
+O00060,Home,Latin America,179.11,2025-10-10
+O00061,Home,Latin America,233.12,2025-06-14
+O00062,Books,Europe,290.18,2025-04-30
+O00063,Games,North America,165.91,2025-08-31
+O00064,Home,Latin America,199.18,2025-12-06
+O00065,Home,Europe,252.71,2025-01-19
+O00066,Books,Asia Pacific,436.15,2025-08-14
+O00067,Books,Latin America,17.52,2025-03-15
+O00068,Games,Europe,46.67,2025-05-16
+O00069,Games,Latin America,328.42,2025-06-18
+O00070,Home,Latin America,477.53,2025-11-17
+O00071,Home,Latin America,437.47,2025-01-19
+O00072,Home,North America,125.04,2025-12-17
+O00073,Games,Europe,375.92,2025-08-11
+O00074,Books,North America,227.4,2025-12-22
+O00075,Games,North America,32.54,2025-01-29
+O00076,Games,Asia Pacific,193.67,2025-03-16
+O00077,Books,Latin America,287.3,2025-04-03
+O00078,Books,Europe,48.69,2025-07-15
+O00079,Home,Europe,253.86,2025-10-26
+O00080,Books,Europe,235.96,2025-05-11
+O00081,Games,Asia Pacific,336.75,2025-08-27
+O00082,Games,Europe,46.19,2025-06-26
+O00083,Home,Asia Pacific,323.08,2025-08-06
+O00084,Home,Asia Pacific,233.85,2025-06-04
+O00085,Books,Latin America,428.13,2025-02-24
+O00086,Books,Latin America,290.24,2025-10-22
+O00087,Games,Asia Pacific,20.75,2025-12-04
+O00088,Games,Asia Pacific,13.97,2025-12-18
+O00089,Home,North America,456.2,2025-09-12
+O00090,Games,Europe,307.46,2025-06-30
+O00091,Books,Europe,314.24,2025-12-14
+O00092,Home,Europe,317.84,2025-11-18
+O00093,Home,North America,161.38,2025-08-14
+O00094,Books,Asia Pacific,368.86,2025-02-16
+O00095,Games,Asia Pacific,376.27,2025-03-31
+O00096,Books,Europe,395.39,2025-07-07
+O00097,Home,Asia Pacific,416.93,2025-05-12
+O00098,Games,Asia Pacific,375.81,2025-06-23
+O00099,Books,Latin America,481.82,2025-03-14
+O00100,Books,Latin America,483.96,2025-10-13
+O00101,Games,North America,397.43,2025-01-08
+O00102,Games,North America,232.85,2025-12-11
+O00103,Home,Asia Pacific,296.43,2025-11-23
+O00104,Games,North America,340.67,2025-08-30
+O00105,Books,Asia Pacific,458.48,2025-04-24
+O00106,Home,North America,321.35,2025-08-26
+O00107,Home,Asia Pacific,328.13,2025-03-01
+O00108,Books,North America,473.67,2025-06-05
+O00109,Games,North America,57.62,2025-10-03
+O00110,Books,Latin America,232.29,2025-12-10
+O00111,Home,Latin America,297.8,2025-03-21
+O00112,Games,North America,418.51,2025-11-12
+O00113,Games,Asia Pacific,26.03,2025-07-09
+O00114,Books,Latin America,227.9,2025-05-01
+O00115,Games,North America,490.65,2025-07-08
+O00116,Home,Asia Pacific,39.67,2025-05-22
+O00117,Books,North America,475.02,2025-08-21
+O00118,Books,Europe,324.44,2025-11-02
+O00119,Books,North America,395.53,2025-05-05
+O00120,Books,Europe,43.62,2025-10-11
+O00121,Books,Europe,408.4,2025-04-30
+O00122,Games,Europe,396.44,2025-11-02
+O00123,Books,Asia Pacific,430.62,2025-03-16
+O00124,Books,Asia Pacific,401.27,2025-02-26
+O00125,Home,North America,74.58,2025-07-03
+O00126,Books,Asia Pacific,17.73,2025-05-16
+O00127,Books,Europe,373.44,2025-09-27
+O00128,Books,North America,243.36,2025-07-05
+O00129,Home,North America,231.48,2025-04-24
+O00130,Home,North America,366.35,2025-12-04
+O00131,Home,Asia Pacific,234.44,2025-01-16
+O00132,Books,Latin America,425.18,2025-08-07
+O00133,Home,North America,250.23,2025-08-16
+O00134,Books,North America,167.83,2025-03-17
+O00135,Books,Europe,144.76,2025-11-21
+O00136,Home,Asia Pacific,196.64,2025-11-02
+O00137,Home,Asia Pacific,232.32,2025-11-06
+O00138,Games,North America,398.62,2025-02-28
+O00139,Home,Europe,220.73,2025-04-27
+O00140,Games,Asia Pacific,415.44,2025-07-24
+O00141,Games,North America,163.15,2025-06-10
+O00142,Home,Asia Pacific,193.41,2025-03-20
+O00143,Home,Latin America,42.9,2025-02-13
+O00144,Books,Latin America,57.32,2025-07-10
+O00145,Books,North America,297.37,2025-10-15
+O00146,Home,Asia Pacific,338.31,2025-07-30
+O00147,Games,Latin America,435.37,2025-01-27
+O00148,Games,Asia Pacific,182.31,2025-10-23
+O00149,Home,Europe,85.82,2025-09-04
+O00150,Books,North America,181.56,2025-10-12
+O00151,Games,North America,383.68,2025-10-21
+O00152,Books,Latin America,424.13,2025-11-15
+O00153,Home,North America,308.41,2025-12-03
+O00154,Home,Asia Pacific,24.19,2025-05-20
+O00155,Home,Asia Pacific,461.55,2025-06-29
+O00156,Books,Europe,436.23,2025-10-17
+O00157,Home,Latin America,44.1,2025-11-21
+O00158,Books,North America,375.59,2025-04-21
+O00159,Games,Latin America,232.29,2025-03-22
+O00160,Games,Asia Pacific,363.58,2025-10-18
+O00161,Home,North America,442.84,2025-03-21
+O00162,Books,North America,340.24,2025-05-20
+O00163,Games,Latin America,247.97,2025-08-15
+O00164,Games,Asia Pacific,115.63,2025-09-20
+O00165,Books,Asia Pacific,220.66,2025-05-26
+O00166,Home,Latin America,268.2,2025-06-07
+O00167,Books,Europe,203.68,2025-11-03
+O00168,Books,North America,110.17,2025-04-19
+O00169,Books,Asia Pacific,151.83,2025-03-03
+O00170,Books,Latin America,376.04,2025-03-31
+O00171,Books,Latin America,270.97,2025-04-28
+O00172,Home,Asia Pacific,45.32,2025-01-22
+O00173,Games,North America,235.28,2025-02-09
+O00174,Games,Latin America,290.97,2025-12-30
+O00175,Home,Latin America,151.86,2025-07-27
+O00176,Books,Asia Pacific,94.22,2025-11-13
+O00177,Games,Asia Pacific,53.18,2025-02-24
+O00178,Books,Latin America,298.55,2025-09-26
+O00179,Books,Latin America,436.56,2025-06-23
+O00180,Books,Asia Pacific,391.77,2025-02-09
+O00181,Home,North America,270.0,2025-04-10
+O00182,Games,Asia Pacific,366.42,2025-11-27
+O00183,Books,Europe,60.37,2025-05-12
+O00184,Books,Europe,305.18,2025-12-02
+O00185,Books,Europe,476.13,2025-11-18
+O00186,Games,Latin America,379.68,2025-10-24
+O00187,Games,Asia Pacific,433.48,2025-11-18
+O00188,Games,Europe,225.48,2025-08-29
+O00189,Games,Asia Pacific,400.2,2025-10-30
+O00190,Books,Asia Pacific,258.6,2025-06-08
+O00191,Games,Latin America,28.43,2025-07-08
+O00192,Games,North America,325.89,2025-02-16
+O00193,Home,Latin America,236.73,2025-10-11
+O00194,Home,North America,230.37,2025-10-20
+O00195,Home,Europe,167.55,2025-09-01
+O00196,Home,Europe,479.28,2025-08-19
+O00197,Books,Asia Pacific,491.37,2025-02-13
+O00198,Home,Europe,29.18,2025-12-29
+O00199,Games,Latin America,266.79,2025-11-09
+O00200,Books,Asia Pacific,192.7,2025-05-25
+O00001,Games,Latin America,498.35,2025-10-09
+O00007,Games,Europe,186.83,2025-06-04
