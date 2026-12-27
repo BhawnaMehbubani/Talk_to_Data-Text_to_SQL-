@@ -1,0 +1,24 @@
+# API
+fastapi~=0.115.0
+uvicorn~=0.34.0
+python-multipart
+pydantic>=2.12.3,<3
+pydantic-settings
+# Data and analytics
+pandas~=2.2.0
+numpy~=2.2.0
+scipy~=1.15.0
+python-dateutil
+sqlglot~=26.16.0
+# Model access (openai is installed as its dependency)
+databricks-openai>=0.19,<0.20
+httpx
+tiktoken
+# Privacy
+presidio-analyzer==2.2.358
+presidio-anonymizer==2.2.358
+spacy~=3.8.0
+# Reports and logging
+reportlab~=4.4.0
+pyyaml
+structlog
