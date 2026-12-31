@@ -3,7 +3,7 @@
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field, model_validator
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, PydanticBaseSettingsSource, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -23,6 +23,12 @@ class Settings(BaseSettings):
     llm_temperature: float = Field(0.0, ge=0, le=1)
     llm_max_output_tokens: int = Field(4000, ge=1, le=4000)
     llm_label_review_max_tokens: int = Field(4000, ge=1, le=4000)
+
+    # LangSmith (off unless turned on; level L2 filtering always applies)
+    langsmith_tracing: bool = False
+    langsmith_api_key: SecretStr = SecretStr("")
+    langsmith_api_url: str = "https://aws.api.smith.langchain.com"
+    langsmith_project: str = "dataveda"
 
     # FinOps
     finops_max_cost_per_call_usd: float = Field(0.05, gt=0)

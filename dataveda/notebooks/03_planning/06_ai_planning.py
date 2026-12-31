@@ -44,44 +44,56 @@ def load(name: str):
                             masked, redact)
     return typed.frame, profile
 
-# COMMAND ----------
+import tempfile
 
-from databricks_openai import DatabricksOpenAI
+from langsmith import traceable
+
+from app.finops.ledger import Ledger
+from app.llm.gateway import Gateway
+from app.llm.langchain_transport import langchain_transport
+from app.observability.tracing import traced, tracer_from_secret
+
+tracer = tracer_from_secret(dbutils, settings.langsmith_api_url, redact)
+PROJECT = settings.langsmith_project
+ledger = Ledger(Path(tempfile.mkdtemp()) / "finops.db")
+gateway = Gateway(settings, ledger, langchain_transport(settings), redact)
+call = gateway.bind("demo", "planning-demo")  # LangChain inside your gateway
+
+frame, profile = load("ecommerce_orders")
+frames = {"ecommerce_orders": frame}
+context = schema_context({"ecommerce_orders": profile})
+
+# COMMAND ----------
 
 from app.engine.planner import plan_with_model
-from app.llm.gateway import extract_json, extract_text
 
 
-def call(model: str, system: str, payload: dict) -> dict:
-    """Direct model call. The full gateway (budget, cache, retries) comes later."""
-    response = DatabricksOpenAI(timeout=settings.llm_timeout_s).chat.completions.create(
-        model=model,
-        messages=[{"role": "system", "content": system},
-                  {"role": "user", "content": json.dumps(payload)}],
-        max_tokens=4000,  # reasoning tokens count too in this direct setup call
-        temperature=settings.llm_temperature,
-    )
-    print(f"{model}: {response.usage.total_tokens} tokens")
-    return extract_json(extract_text(response.choices[0].message.content))
+@traceable(run_type="chain", name="plan_question")
+def plan_question(question: str, schema: dict) -> dict:
+    """Refusals are returned, not raised, so no data lands in a trace error."""
+    try:
+        plan = plan_with_model(question, schema, call, settings)
+    except ValueError as error:
+        return {"status": "unsupported", "message": str(error)}
+    return {"status": "success", "kind": plan.kind, "sql": plan.sql,
+            "parameters": plan.parameters}
 
 
 # COMMAND ----------
 
-_, profile = load("ecommerce_orders")
-context = schema_context({"ecommerce_orders": profile})
-question = redact("Total revenue for Europe only, by category")
-plan = plan_with_model(question, context, call, settings)
-print(plan.sql, plan.parameters)
+with traced(tracer, PROJECT):
+    planned = plan_question(
+        question=redact("Total revenue for Europe only, by category"), schema=context)
+    refused = plan_question(question="What is the capital of France?", schema=context)
+tracer.flush()
+print(planned["sql"], planned["parameters"])
+print(refused["status"], "-", refused["message"])
+for entry in gateway.calls:
+    print(entry)
 
 # COMMAND ----------
 
-assert plan.kind == "sql"
-assert "europe" in (plan.sql + str(plan.parameters)).lower()
-
-try:
-    plan_with_model("What is the capital of France?", context, call, settings)
-except ValueError as error:
-    print("Refused:", error)
-else:
-    raise AssertionError("An unrelated question was planned")
+assert planned["kind"] == "sql"
+assert "europe" in (planned["sql"] + str(planned["parameters"])).lower()
+assert refused["status"] == "unsupported"
 print("AI planning checks passed")

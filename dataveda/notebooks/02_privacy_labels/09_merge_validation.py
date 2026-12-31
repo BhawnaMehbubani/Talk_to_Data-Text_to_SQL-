@@ -2,6 +2,9 @@
 # /// script
 # [tool.databricks.environment]
 # environment_version = "6"
+# dependencies = [
+#   "-r ../../requirements.txt",
+# ]
 # ///
 # MAGIC %pip install -r ../../requirements.txt
 

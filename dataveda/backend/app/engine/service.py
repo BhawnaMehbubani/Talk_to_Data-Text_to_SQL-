@@ -137,6 +137,17 @@ def ask(dataset, question: str, settings: Settings, call, redactor,
     except Exception as error:  # model outage, refusal or invalid plan
         return done("unsupported", message=redactor(str(error))[:MAX_ERROR_CHARS])
 
+    fields = success_fields(result, dataset, settings, call, used_ai)
+    if not used_ai:
+        ledger.record_avoided(session)
+    return done("success", **fields)
+
+
+def success_fields(result: Execution, dataset, settings: Settings, call,
+                   used_ai: bool) -> dict:
+    """Everything a successful answer contains. Shared with the LangGraph flow."""
+    from app.engine.impact import quality_impact  # impact imports this module
+
     plan = result.plan
     aggregation = (aggregation_for_sql(plan.sql) if plan.kind == "sql"
                    else result.info.get("aggregation", "metadata"))
@@ -144,13 +155,9 @@ def ask(dataset, question: str, settings: Settings, call, redactor,
     narrative, source = " ".join(facts), "computed"
     if used_ai:
         narrative, source = narrate(facts, call, route("narration", settings))
-    else:
-        ledger.record_avoided(session)
-    from app.engine.impact import quality_impact  # impact imports this module
-
     profile = dataset.health[next(iter(dataset.health))]
-    return done(
-        "success", title=plan.title, path="ai" if used_ai else "deterministic",
+    return dict(
+        title=plan.title, path="ai" if used_ai else "deterministic",
         plan=plan.model_dump(), rows=result.rows.to_dict("records"),
         row_count=len(result.rows), findings=facts, narrative=narrative,
         narrative_source=source, truncated=result.truncated,

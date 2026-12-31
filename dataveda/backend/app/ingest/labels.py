@@ -63,6 +63,11 @@ def similar_pairs(labels: list[str]) -> list[tuple[str, str]]:
 
 
 MAX_GROUP_LABELS = 30
+LABEL_SYSTEM = (
+    "Merge only variants of the same thing: different case, spacing or a typing "
+    "mistake. Check every listed id and include all that are such variants. Use the "
+    "most common correct spelling as canonical. Use only the given ids."
+)
 
 
 class Merge(BaseModel):
@@ -152,6 +157,12 @@ def review_column(
             continue
         if not accepted:
             unresolved.append({"column": column, "reason": "no safe merge"})
+        else:
+            left = [l for l in group if l not in accepted and l not in accepted.values()]
+            if left:
+                unresolved.append(
+                    {"column": column,
+                     "reason": f"{len(left)} similar label(s) left separate"})
         replacements.update(accepted)
     changes = []
     for canonical in dict.fromkeys(replacements.values()):

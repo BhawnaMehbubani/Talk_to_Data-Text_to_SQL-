@@ -12,15 +12,17 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.engine.findings import NARRATOR_SYSTEM, fact_check
 from app.engine.models import Plan
 from app.engine.planner import PLANNER_SYSTEM, defaults
-from app.engine.service import ask
+from app.engine.graph import ask_graph
 from app.export.brief import ReviewError, make_brief
 from app.finops.estimator import cost, count_tokens, load_prices
 from app.guardrails import pii
 from app.guardrails.policy import inspect
-from app.ingest.labels import LabelReview, review_labels
+from app.ingest.label_graph import review_labels_graph
+from app.ingest.labels import LABEL_SYSTEM, LabelReview
 from app.ingest.loader import ingest
 from app.llm.gateway import messages_for
 from app.llm.router import route
+from app.observability.tracing import traced
 from app.profile.service import schema_context
 
 VERSION = "1.0.0"
@@ -30,7 +32,6 @@ DISCLOSURE = (
     "redacted questions, computed findings and screened category labels may be sent "
     "to the model. Raw rows and files are not."
 )
-LABEL_SYSTEM = "Merge only clear case or spelling variants, using the given ids."
 
 router = APIRouter(prefix="/api")
 
@@ -113,7 +114,8 @@ def _load(runtime, session, content: bytes, filename: str) -> dict:
         body = {**payload, "response_schema": LabelReview.model_json_schema()}
         return LabelReview.model_validate(call(model, LABEL_SYSTEM, body))
 
-    review_labels(dataset, reviewer, model)
+    with traced(runtime.tracer, runtime.settings.langsmith_project):
+        review_labels_graph(dataset, reviewer, model)
     session.dataset = dataset
     session.answers.clear()
     runtime.ledger.record_audit(
@@ -165,9 +167,11 @@ def ask_question(request: Request, body: Question) -> dict:
     with session.lock:
         dataset = _require_dataset(session)
         before = len(runtime.ledger.usage_rows(session.id))
-        answer = ask(dataset, body.question, runtime.settings,
-                     runtime.gateway.bind(session.id, dataset.fingerprint),
-                     pii.redact, runtime.ledger, session.id)
+        with traced(runtime.tracer, runtime.settings.langsmith_project):
+            answer = ask_graph(
+                dataset, body.question, runtime.settings,
+                runtime.gateway.bind(session.id, dataset.fingerprint),
+                pii.redact, runtime.ledger, session.id)
         used = runtime.ledger.usage_rows(session.id)[before:]
         answer["cost"] = sum(r["actual"] for r in used)
         answer["tokens"] = sum(r["input_tokens"] + r["output_tokens"] for r in used)
@@ -308,10 +312,12 @@ def export(request: Request, body: ExportRequest) -> Response:
         if missing:
             raise HTTPException(404, "An answer was not found in this session")
         selected = [session.answers[i] for i in body.answer_ids]
+        with traced(runtime.tracer, runtime.settings.langsmith_project):
+            summary = _summary(runtime, session, selected)
         try:
             document = make_brief(
                 dataset, selected, body.reviewer, body.sql_reviewed, body.caveats_read,
-                body.format, pii.redact, _summary(runtime, session, selected))
+                body.format, pii.redact, summary)
         except ReviewError as error:
             raise HTTPException(400, str(error)) from error
         runtime.ledger.record_audit(

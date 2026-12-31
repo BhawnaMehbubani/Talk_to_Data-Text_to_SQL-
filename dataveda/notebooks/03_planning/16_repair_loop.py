@@ -44,19 +44,31 @@ def load(name: str):
                             masked, redact)
     return typed.frame, profile
 
-# COMMAND ----------
+import tempfile
 
-from databricks_openai import DatabricksOpenAI
+from langsmith import traceable
 
-from app.engine.models import Plan
-from app.engine.planner import PLANNER_SYSTEM
-from app.engine.service import ExecutionFailed, execute_with_repair
-from app.llm.gateway import extract_json, extract_text
-from app.llm.router import route
+from app.finops.ledger import Ledger
+from app.llm.gateway import Gateway
+from app.llm.langchain_transport import langchain_transport
+from app.observability.tracing import traced, tracer_from_secret
+
+tracer = tracer_from_secret(dbutils, settings.langsmith_api_url, redact)
+PROJECT = settings.langsmith_project
+ledger = Ledger(Path(tempfile.mkdtemp()) / "finops.db")
+gateway = Gateway(settings, ledger, langchain_transport(settings), redact)
+call = gateway.bind("demo", "planning-demo")  # LangChain inside your gateway
 
 frame, profile = load("ecommerce_orders")
 frames = {"ecommerce_orders": frame}
 context = schema_context({"ecommerce_orders": profile})
+
+# COMMAND ----------
+
+from app.engine.models import Plan
+from app.engine.planner import PLANNER_SYSTEM
+from app.engine.service import ExecutionFailed, execute_with_repair
+from app.llm.router import route
 
 # A deliberately wrong plan: there is no "profit" column.
 broken = Plan(kind="sql", aggregation="sum",
@@ -65,8 +77,8 @@ fixed = broken.model_copy(update={"sql": broken.sql.replace("profit", "revenue")
 
 # COMMAND ----------
 
+# Loop rules, tested with fake repair functions (no model).
 result = execute_with_repair(broken, frames, settings, lambda plan, error: fixed, redact)
-print("repairs:", len(result.repairs), "|", result.repairs[0]["error"])
 assert len(result.repairs) == 1 and len(result.rows) > 0
 
 calls = []
@@ -80,42 +92,38 @@ def never_fixes(plan: Plan, error: str) -> Plan:
 try:
     execute_with_repair(broken, frames, settings, never_fixes, redact)
 except ExecutionFailed as failure:
-    print("gave up after", len(failure.repairs), "attempts")
     assert len(failure.repairs) == 3 and len(calls) == 2
+    print("gave up after 3 attempts")
 else:
     raise AssertionError("The loop did not stop")
 
 empty = Plan(kind="sql", sql="SELECT region FROM ecommerce_orders WHERE region = 'Mars'")
 calls.clear()
-result = execute_with_repair(empty, frames, settings, never_fixes, redact)
-assert result.rows.empty and not calls
+assert execute_with_repair(empty, frames, settings, never_fixes, redact).rows.empty
+assert not calls
 print("empty result kept as a valid answer")
 
 # COMMAND ----------
 
-QUESTION = "Total revenue by region"
-
 
 def model_repair(plan: Plan, error: str) -> Plan:
-    """Ask the large model for a replacement plan."""
-    model = route("repair", settings)
-    payload = {"question": QUESTION, "schema": context, "prior_plan": plan.model_dump(),
-               "error": error, "response_schema": Plan.model_json_schema()}
-    response = DatabricksOpenAI(timeout=settings.llm_timeout_s).chat.completions.create(
-        model=model,
-        messages=[{"role": "system", "content": PLANNER_SYSTEM},
-                  {"role": "user", "content": json.dumps(payload)}],
-        max_tokens=4000,
-        temperature=settings.llm_temperature,
-    )
-    print(f"{model}: {response.usage.total_tokens} tokens")
-    return Plan.model_validate(
-        extract_json(extract_text(response.choices[0].message.content))
-    )
+    payload = {"question": "Total revenue by region", "schema": context,
+               "prior_plan": plan.model_dump(), "error": error,
+               "response_schema": Plan.model_json_schema()}
+    return Plan.model_validate(call(route("repair", settings), PLANNER_SYSTEM, payload))
 
 
-result = execute_with_repair(broken, frames, settings, model_repair, redact)
-print(result.plan.sql or result.plan.op)
-print(result.rows.to_string(index=False))
-assert result.repairs
+@traceable(run_type="chain", name="repair_plan")
+def repair_demo(question: str, sql: str) -> dict:
+    result = execute_with_repair(broken, frames, settings, model_repair, redact)
+    print(result.rows.to_string(index=False))  # shown here, never sent to LangSmith
+    return {"status": "success", "sql": result.plan.sql,
+            "repair_count": len(result.repairs), "row_count": len(result.rows)}
+
+
+with traced(tracer, PROJECT):
+    outcome = repair_demo(question="Total revenue by region", sql=broken.sql)
+tracer.flush()
+print(outcome)
+assert outcome["repair_count"] >= 1
 print("Repair loop checks passed")

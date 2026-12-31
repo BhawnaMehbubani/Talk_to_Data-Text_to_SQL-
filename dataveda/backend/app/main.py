@@ -23,11 +23,11 @@ SECURITY_HEADERS = {
 
 def create_app(
     settings: Settings | None = None, data_dir: Path | None = None,
-    transport: Callable | None = None,
+    transport: Callable | None = None, tracer: object | None = None,
 ) -> FastAPI:
     """Run with: uvicorn app.main:create_app --factory"""
     app = FastAPI(title="DataVeda", version=VERSION, docs_url=None, redoc_url=None)
-    app.state.runtime = build_runtime(settings, data_dir, transport)
+    app.state.runtime = build_runtime(settings, data_dir, transport, tracer)
 
     @app.middleware("http")
     async def workspace_boundary(request: Request, call_next):
